@@ -1,0 +1,30 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Environment variables & secrets (keep .env.example committed)
+.env
+.env.*
+.env*
+!.env.example
+
+# Private keys, certificates & local credential files
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+credentials.json
+service-account*.json
+secrets.json
+.dev.vars
+.wrangler/
+
+# Editor / OS clutter
+.vscode/
+.idea/
+Thumbs.db
+server.js
