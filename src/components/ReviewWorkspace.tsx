@@ -5,11 +5,13 @@ import {
   CheckCircle2,
   ClipboardCopy,
   Download,
+  FilePlus2,
   HelpCircle,
   MessageSquare,
   Plus,
   Printer,
   RotateCcw,
+  Send,
   Trash2,
   XCircle,
 } from 'lucide-react';
@@ -28,6 +30,8 @@ import {
   downloadTextFile,
   toSafeSlug,
 } from '../utils/exportBrief.ts';
+import { AutoReplyEmailCard } from './AutoReplyEmailCard.tsx';
+import { ClientFollowUpModal } from './ClientFollowUpModal.tsx';
 import { SourceViewer } from './SourceViewer.tsx';
 
 interface ReviewWorkspaceProps {
@@ -55,9 +59,14 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
   const [addingSection, setAddingSection] = useState<RequirementStatus | null>(null);
   const [newItemText, setNewItemText] = useState('');
   const [newItemCategory, setNewItemCategory] = useState<RequirementCategory>('feature');
+  const [showFollowUpModal, setShowFollowUpModal] = useState(false);
 
   const unresolvedCount = analysis.questions.filter((q) => !q.resolved).length;
   const completedDeliverables = analysis.deliverables.filter((d) => d.checked).length;
+  const deliverablePercent =
+    analysis.deliverables.length > 0
+      ? Math.round((completedDeliverables / analysis.deliverables.length) * 100)
+      : 0;
 
   function triggerCopyFeedback(mode: 'brief' | 'questions') {
     setCopiedMode(mode);
@@ -236,46 +245,46 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
   ) {
     const toneStyles = {
       green: {
-        headerText: 'text-emerald-800',
+        headerText: 'text-emerald-900',
         border: 'border-emerald-200',
-        itemBg: 'bg-emerald-50/40',
-        quoteText: 'text-emerald-900',
-        icon: <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />,
+        itemBg: 'bg-emerald-50/70',
+        quoteText: 'text-emerald-950',
+        icon: <CheckCircle2 className="h-5 w-5 text-emerald-700 shrink-0" aria-hidden="true" />,
       },
       amber: {
-        headerText: 'text-amber-800',
+        headerText: 'text-amber-900',
         border: 'border-amber-200',
-        itemBg: 'bg-amber-50/40',
-        quoteText: 'text-amber-900',
-        icon: <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" aria-hidden="true" />,
+        itemBg: 'bg-amber-50/70',
+        quoteText: 'text-amber-950',
+        icon: <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0" aria-hidden="true" />,
       },
       red: {
-        headerText: 'text-red-800',
+        headerText: 'text-red-900',
         border: 'border-red-200',
-        itemBg: 'bg-red-50/40',
-        quoteText: 'text-red-900',
-        icon: <XCircle className="h-4 w-4 text-red-700 shrink-0" aria-hidden="true" />,
+        itemBg: 'bg-red-50/70',
+        quoteText: 'text-red-950',
+        icon: <XCircle className="h-5 w-5 text-red-700 shrink-0" aria-hidden="true" />,
       },
     }[tone];
 
     return (
       <section
         aria-labelledby={`heading-${status}`}
-        className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white"
+        className="print-break-inside-avoid rounded-2xl border border-slate-200 bg-white overflow-hidden"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
           <div className="min-w-0">
             <h3
               id={`heading-${status}`}
-              className={`font-display flex items-center gap-2 text-base font-bold ${toneStyles.headerText}`}
+              className={`font-display flex items-center gap-2 text-lg font-bold ${toneStyles.headerText}`}
             >
               {toneStyles.icon}
               <span>{title}</span>
-              <span className="font-mono text-xs font-medium tabular-nums text-slate-500">
+              <span className="font-mono text-sm font-semibold tabular-nums text-slate-600">
                 ({items.length})
               </span>
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+            <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
           </div>
           <button
             type="button"
@@ -283,16 +292,16 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
               setAddingSection(addingSection === status ? null : status);
               setNewItemText('');
             }}
-            className="no-print inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+            className="no-print inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
           >
-            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            <Plus className="h-4 w-4" aria-hidden="true" />
             Add item
           </button>
         </div>
 
         <div className="divide-y divide-slate-100">
           {items.length === 0 ? (
-            <p className="px-5 py-6 text-sm text-slate-500">
+            <p className="px-5 py-6 text-base text-slate-600">
               {status === 'confirmed'
                 ? 'No explicitly confirmed items were found in the message yet. Check Unclear and Missing below.'
                 : status === 'unclear'
@@ -309,21 +318,21 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                   onClick={() => {
                     if (item.sourceQuote) setActiveQuoteId(item.id);
                   }}
-                  className={`px-5 py-4 transition-colors ${isFocused ? 'bg-slate-50 ring-1 ring-inset ring-teal-500' : ''}`}
+                  className={`px-5 py-4 transition-colors ${isFocused ? 'bg-slate-50 ring-2 ring-inset ring-teal-600' : ''}`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                    <div className="flex items-center gap-2">
-                      <span className="font-medium text-slate-700 capitalize">{item.category}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-slate-900 capitalize">{item.category}</span>
                       {item.sourceQuote && item.quoteVerified && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-emerald-700">Verbatim quote verified</span>
+                          <span className="font-medium text-emerald-800">Verbatim quote verified</span>
                         </>
                       )}
                       {item.sourceQuote && !item.quoteVerified && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-amber-700">Needs quote check</span>
+                          <span className="font-medium text-amber-800">Needs quote check</span>
                         </>
                       )}
                     </div>
@@ -338,7 +347,7 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                         onChange={(e) =>
                           moveRequirement(status, e.target.value as RequirementStatus, item)
                         }
-                        className="rounded border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700 focus-visible:outline-2 focus-visible:outline-teal-700"
+                        className="min-h-[38px] rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-sm font-medium text-slate-800 focus-visible:outline-2 focus-visible:outline-teal-700"
                       >
                         <option value="confirmed">Confirmed</option>
                         <option value="unclear">Unclear</option>
@@ -351,9 +360,9 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                           e.stopPropagation();
                           deleteRequirement(status, item.id);
                         }}
-                        className="rounded p-1 text-slate-400 transition-colors hover:bg-red-50 hover:text-red-700"
+                        className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-red-50 hover:text-red-700"
                       >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -367,19 +376,19 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                     value={item.text}
                     onClick={(e) => e.stopPropagation()}
                     onChange={(e) => updateRequirementText(status, item.id, e.target.value)}
-                    className="mt-2 w-full rounded-md border border-transparent bg-transparent px-1.5 py-1 -mx-1.5 text-sm font-medium text-slate-900 transition-colors hover:border-slate-200 focus:border-teal-600 focus:bg-white focus:outline-none"
+                    className="mt-2 w-full rounded-lg border border-transparent bg-transparent px-2 py-1.5 -mx-2 text-base font-medium text-slate-950 transition-colors hover:border-slate-300 focus:border-teal-600 focus:bg-white focus:outline-none"
                   />
 
                   {item.sourceQuote && (
                     <p
-                      className={`mt-1.5 rounded-md border ${toneStyles.border} ${toneStyles.itemBg} px-3 py-1.5 text-xs leading-relaxed ${toneStyles.quoteText}`}
+                      className={`mt-2 rounded-lg border ${toneStyles.border} ${toneStyles.itemBg} px-3.5 py-2 text-sm leading-6 ${toneStyles.quoteText}`}
                     >
                       <span className="font-semibold">Source phrase:</span> “{item.sourceQuote}”
                     </p>
                   )}
 
                   {item.note && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.note}</p>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">{item.note}</p>
                   )}
                 </div>
               );
@@ -389,12 +398,12 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
 
         {addingSection === status && (
           <div className="no-print border-t border-slate-200 bg-slate-50 px-5 py-4">
-            <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="flex flex-col gap-2.5 sm:flex-row">
               <select
                 aria-label="New item category"
                 value={newItemCategory}
                 onChange={(e) => setNewItemCategory(e.target.value as RequirementCategory)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 sm:w-36"
+                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-900 sm:w-40"
               >
                 {CATEGORY_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -407,12 +416,12 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                 value={newItemText}
                 onChange={(e) => setNewItemText(e.target.value)}
                 placeholder={`Add a ${status} requirement...`}
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+                className="min-h-[44px] flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => handleAddRequirement(status)}
-                className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0"
+                className="min-h-[44px] rounded-xl bg-teal-700 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0"
               >
                 Save item
               </button>
@@ -427,25 +436,25 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
     return (
       <div className="space-y-3">
         <div>
-          <h4 className={`font-display text-sm font-bold ${isBlocker ? 'text-red-800' : 'text-slate-800'}`}>
+          <h4 className={`font-display text-base font-bold ${isBlocker ? 'text-red-900' : 'text-slate-900'}`}>
             {title}
-            <span className="ml-2 font-mono text-xs font-normal tabular-nums text-slate-500">
+            <span className="ml-2 font-mono text-sm font-medium tabular-nums text-slate-600">
               ({list.length})
             </span>
           </h4>
-          <p className="text-xs text-slate-500">{description}</p>
+          <p className="text-sm text-slate-600">{description}</p>
         </div>
 
         {list.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-slate-200 px-4 py-3 text-xs text-slate-500">
+          <p className="rounded-xl border border-dashed border-slate-300 px-4 py-4 text-sm text-slate-600">
             No questions in this group.
           </p>
         ) : (
-          <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+          <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 overflow-hidden">
             {list.map((q) => (
               <div
                 key={q.id}
-                className={`p-4 transition-colors ${q.resolved ? 'bg-slate-50/80' : 'bg-white'}`}
+                className={`p-4 sm:p-5 transition-colors ${q.resolved ? 'bg-slate-50' : 'bg-white'}`}
               >
                 <div className="flex items-start gap-3">
                   <input
@@ -453,14 +462,14 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                     type="checkbox"
                     checked={q.resolved}
                     onChange={(e) => updateQuestion(q.id, { resolved: e.target.checked })}
-                    className="mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer shrink-0"
+                    className="mt-1 h-5 w-5 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer shrink-0"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                      <label htmlFor={`resolve-${q.id}`} className="cursor-pointer font-medium">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+                      <label htmlFor={`resolve-${q.id}`} className="cursor-pointer font-semibold">
                         {q.category}
                         <span className="mx-1.5" aria-hidden="true">·</span>
-                        <span className={q.resolved ? 'text-emerald-700' : isBlocker ? 'text-red-700' : 'text-amber-700'}>
+                        <span className={q.resolved ? 'text-emerald-800' : isBlocker ? 'text-red-800' : 'text-amber-800'}>
                           {q.resolved ? 'Resolved' : isBlocker ? 'Blocker' : 'Follow-up'}
                         </span>
                       </label>
@@ -468,9 +477,9 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                         type="button"
                         aria-label="Delete question"
                         onClick={() => deleteQuestion(q.id)}
-                        className="no-print rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-700"
+                        className="no-print min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"
                       >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>
 
@@ -479,13 +488,13 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                       aria-label="Clarification question text"
                       value={q.question}
                       onChange={(e) => updateQuestion(q.id, { question: e.target.value })}
-                      className={`mt-1 w-full rounded border border-transparent bg-transparent px-1 py-0.5 -mx-1 text-sm font-medium focus:border-teal-600 focus:bg-white focus:outline-none ${
-                        q.resolved ? 'text-slate-500 line-through' : 'text-slate-900'
+                      className={`mt-1.5 w-full rounded-lg border border-transparent bg-transparent px-1.5 py-1 -mx-1.5 text-base font-medium focus:border-teal-600 focus:bg-white focus:outline-none ${
+                        q.resolved ? 'text-slate-500 line-through' : 'text-slate-950'
                       }`}
                     />
-                    <p className="mt-1 text-xs text-slate-500">{q.whyItMatters}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-600">{q.whyItMatters}</p>
 
-                    <div className="mt-2.5">
+                    <div className="mt-3">
                       <label htmlFor={`ans-${q.id}`} className="sr-only">
                         Client answer note
                       </label>
@@ -495,7 +504,7 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                         value={q.clientAnswer}
                         onChange={(e) => updateQuestion(q.id, { clientAnswer: e.target.value })}
                         placeholder="Record client answer here (optional)..."
-                        className="w-full rounded-md border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none"
+                        className="min-h-[42px] w-full rounded-lg border border-slate-300 bg-slate-50/70 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:bg-white focus:outline-none"
                       />
                     </div>
                   </div>
@@ -510,11 +519,10 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
 
   return (
     <div id="results" className="space-y-6">
-      {/* Honest engine / fallback notices */}
       {analysis.fallbackNotice && (
         <div
           role="status"
-          className="no-print rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          className="no-print rounded-xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm leading-6 text-amber-950"
         >
           {analysis.fallbackNotice}
         </div>
@@ -523,139 +531,162 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
       {analysis.downgradedQuoteCount > 0 && (
         <div
           role="status"
-          className="no-print rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          className="no-print rounded-xl border border-amber-300 bg-amber-50 px-5 py-3.5 text-sm leading-6 text-amber-950"
         >
           Quote check automatically moved{' '}
-          <strong className="font-semibold tabular-nums">{analysis.downgradedQuoteCount}</strong>{' '}
+          <strong className="font-bold tabular-nums">{analysis.downgradedQuoteCount}</strong>{' '}
           item{analysis.downgradedQuoteCount === 1 ? '' : 's'} from Confirmed to Unclear because the
           cited phrase did not match the client message verbatim.
         </div>
       )}
 
-      {/* Results Header & Export Actions */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-              <span>Draft Project Brief</span>
-              <span aria-hidden="true">·</span>
-              <span>{analysis.engineLabel}</span>
-              <span aria-hidden="true">·</span>
-              <span>Editable in browser</span>
-            </div>
-            <label htmlFor="brief-title-input" className="sr-only">
-              Project title
-            </label>
-            <input
-              id="brief-title-input"
-              type="text"
-              value={analysis.overview.projectTitle}
-              onChange={(e) => updateOverviewField('projectTitle', e.target.value)}
-              className="font-display mt-1.5 w-full rounded-md border border-transparent bg-transparent px-1 -mx-1 text-2xl font-bold tracking-tight text-slate-900 hover:border-slate-200 focus:border-teal-600 focus:bg-slate-50 focus:outline-none"
-            />
-            <p className="mt-1 text-sm text-slate-600 max-w-2xl">{analysis.overview.summary}</p>
+      {/* Executive Results Header & Export Actions */}
+      <div className="elevated-card overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-950 px-5 py-3.5 text-sm text-slate-200 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-bold text-white">Draft Project Brief</span>
+            <span aria-hidden="true">·</span>
+            <span>{analysis.engineLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{analysis.wordCount} words</span>
           </div>
-
-          <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+          <div className="no-print flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={handleCopyBrief}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0"
+              onClick={() => setShowFollowUpModal(true)}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-500 whitespace-nowrap shrink-0"
             >
-              {copiedMode === 'brief' ? (
-                <>
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                  Brief Copied
-                </>
-              ) : (
-                <>
-                  <ClipboardCopy className="h-3.5 w-3.5" aria-hidden="true" />
-                  Copy Brief
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={handleCopyQuestions}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              {copiedMode === 'questions' ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
-                  Questions Copied
-                </>
-              ) : (
-                <>
-                  <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                  Copy Questions
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={handleDownloadMarkdown}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Download Brief
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              Print / PDF
+              <Send className="h-4 w-4" aria-hidden="true" />
+              Client Pop-up
             </button>
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-white/15 px-3.5 py-2 text-sm font-semibold text-white ring-1 ring-white/25 transition-colors hover:bg-white/25 whitespace-nowrap shrink-0"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Reset
+              <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+              New Request
             </button>
           </div>
         </div>
 
-        {/* Clean numeric breakdown strip */}
-        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-5">
-          <div>
-            <dt className="text-xs font-medium text-emerald-800">Confirmed</dt>
-            <dd className="font-mono mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">
-              {analysis.confirmed.length}
-            </dd>
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0 flex-1">
+              <label htmlFor="brief-title-input" className="sr-only">
+                Project title
+              </label>
+              <input
+                id="brief-title-input"
+                type="text"
+                value={analysis.overview.projectTitle}
+                onChange={(e) => updateOverviewField('projectTitle', e.target.value)}
+                className="font-display w-full rounded-lg border border-transparent bg-transparent px-1 -mx-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 hover:border-slate-300 focus:border-teal-600 focus:bg-slate-50 focus:outline-none"
+              />
+              <p className="mt-2 text-base leading-7 text-slate-700 max-w-2xl">
+                {analysis.overview.summary}
+              </p>
+            </div>
+
+            <div className="no-print flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleCopyBrief}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-800 whitespace-nowrap shrink-0"
+              >
+                {copiedMode === 'brief' ? (
+                  <>
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                    Brief Copied
+                  </>
+                ) : (
+                  <>
+                    <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
+                    Copy Brief
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyQuestions}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+              >
+                {copiedMode === 'questions' ? (
+                  <>
+                    <Check className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                    Copied
+                  </>
+                ) : (
+                  <>
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    Copy Questions
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={handleDownloadMarkdown}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+              >
+                <Printer className="h-4 w-4" aria-hidden="true" />
+                Print / PDF
+              </button>
+              <button
+                type="button"
+                onClick={onReset}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-950 whitespace-nowrap shrink-0"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Reset
+              </button>
+            </div>
           </div>
-          <div>
-            <dt className="text-xs font-medium text-amber-800">Unclear</dt>
-            <dd className="font-mono mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">
-              {analysis.unclear.length}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium text-red-800">Missing</dt>
-            <dd className="font-mono mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">
-              {analysis.missing.length}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium text-slate-600">Vague terms</dt>
-            <dd className="font-mono mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">
-              {analysis.vagueTerms.length}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium text-slate-600">Open questions</dt>
-            <dd className="font-mono mt-0.5 text-2xl font-semibold tabular-nums text-slate-900">
-              {unresolvedCount}
-            </dd>
-          </div>
-        </dl>
+
+          <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-slate-200 pt-5 sm:grid-cols-5">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3.5">
+              <dt className="text-sm font-semibold text-emerald-900">Confirmed</dt>
+              <dd className="font-mono mt-1 text-2xl font-bold tabular-nums text-emerald-950">
+                {analysis.confirmed.length}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3.5">
+              <dt className="text-sm font-semibold text-amber-900">Unclear</dt>
+              <dd className="font-mono mt-1 text-2xl font-bold tabular-nums text-amber-950">
+                {analysis.unclear.length}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-red-200 bg-red-50/70 px-4 py-3.5">
+              <dt className="text-sm font-semibold text-red-900">Missing</dt>
+              <dd className="font-mono mt-1 text-2xl font-bold tabular-nums text-red-950">
+                {analysis.missing.length}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5">
+              <dt className="text-sm font-semibold text-slate-800">Vague terms</dt>
+              <dd className="font-mono mt-1 text-2xl font-bold tabular-nums text-slate-950">
+                {analysis.vagueTerms.length}
+              </dd>
+            </div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 col-span-2 sm:col-span-1">
+              <dt className="text-sm font-semibold text-slate-800">Open questions</dt>
+              <dd className="font-mono mt-1 text-2xl font-bold tabular-nums text-slate-950">
+                {unresolvedCount}
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
 
       {/* Side-by-Side Traceability Layout */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {/* Left: Original Request with Interactive Highlights */}
         <div className="lg:col-span-5">
           <SourceViewer
             analysis={analysis}
@@ -664,22 +695,21 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
           />
         </div>
 
-        {/* Right: Structured Editable Brief */}
         <div className="space-y-6 lg:col-span-7">
-          {/* Editable Key Facts Grid */}
+          {/* Editable Key Facts */}
           <section
             aria-labelledby="heading-overview"
-            className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white p-5"
+            className="print-break-inside-avoid rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
           >
-            <h3 id="heading-overview" className="font-display text-sm font-bold text-slate-900">
+            <h3 id="heading-overview" className="font-display text-lg font-bold text-slate-950">
               Key Project Details
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Unstated fields remain marked “To be confirmed” — BriefReady never invents values.
+            <p className="mt-1 text-sm text-slate-600">
+              Unstated fields stay marked “To be confirmed” — BriefReady never guesses values.
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="ov-deadline" className="block text-xs font-medium text-slate-600">
+                <label htmlFor="ov-deadline" className="block text-sm font-semibold text-slate-800">
                   Deadline
                 </label>
                 <input
@@ -687,15 +717,15 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                   type="text"
                   value={analysis.overview.deadline}
                   onChange={(e) => updateOverviewField('deadline', e.target.value)}
-                  className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm focus:border-teal-600 focus:outline-none ${
+                  className={`mt-1.5 min-h-[44px] w-full rounded-xl border px-3.5 py-2 text-base focus:border-teal-600 focus:outline-none ${
                     analysis.overview.deadline === 'To be confirmed'
-                      ? 'border-red-200 bg-red-50/50 text-red-900'
-                      : 'border-slate-200 bg-white text-slate-900'
+                      ? 'border-red-300 bg-red-50/60 text-red-950 font-medium'
+                      : 'border-slate-300 bg-white text-slate-950'
                   }`}
                 />
               </div>
               <div>
-                <label htmlFor="ov-budget" className="block text-xs font-medium text-slate-600">
+                <label htmlFor="ov-budget" className="block text-sm font-semibold text-slate-800">
                   Budget
                 </label>
                 <input
@@ -703,15 +733,15 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                   type="text"
                   value={analysis.overview.budget}
                   onChange={(e) => updateOverviewField('budget', e.target.value)}
-                  className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm focus:border-teal-600 focus:outline-none ${
+                  className={`mt-1.5 min-h-[44px] w-full rounded-xl border px-3.5 py-2 text-base focus:border-teal-600 focus:outline-none ${
                     analysis.overview.budget === 'To be confirmed'
-                      ? 'border-red-200 bg-red-50/50 text-red-900'
-                      : 'border-slate-200 bg-white text-slate-900'
+                      ? 'border-red-300 bg-red-50/60 text-red-950 font-medium'
+                      : 'border-slate-300 bg-white text-slate-950'
                   }`}
                 />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="ov-goal" className="block text-xs font-medium text-slate-600">
+                <label htmlFor="ov-goal" className="block text-sm font-semibold text-slate-800">
                   Stated Goal
                 </label>
                 <input
@@ -719,11 +749,11 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                   type="text"
                   value={analysis.overview.goal}
                   onChange={(e) => updateOverviewField('goal', e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-950 focus:border-teal-600 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label htmlFor="ov-audience" className="block text-xs font-medium text-slate-600">
+                <label htmlFor="ov-audience" className="block text-sm font-semibold text-slate-800">
                   Target Audience
                 </label>
                 <input
@@ -731,13 +761,12 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                   type="text"
                   value={analysis.overview.audience}
                   onChange={(e) => updateOverviewField('audience', e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+                  className="mt-1.5 min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-950 focus:border-teal-600 focus:outline-none"
                 />
               </div>
             </div>
           </section>
 
-          {/* Confirmed / Unclear / Missing Sections */}
           {renderRequirementSection(
             'confirmed',
             'Confirmed Requirements',
@@ -754,22 +783,21 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
             'amber',
           )}
 
-          {/* Flagged Vague Terms */}
           {analysis.vagueTerms.length > 0 && (
             <section
               aria-labelledby="heading-vague"
-              className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white"
+              className="print-break-inside-avoid rounded-2xl border border-slate-200 bg-white overflow-hidden"
             >
               <div className="border-b border-slate-200 px-5 py-4">
-                <h3 id="heading-vague" className="font-display flex items-center gap-2 text-base font-bold text-amber-800">
-                  <AlertTriangle className="h-4 w-4 text-amber-700 shrink-0" aria-hidden="true" />
+                <h3 id="heading-vague" className="font-display flex items-center gap-2 text-lg font-bold text-amber-900">
+                  <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0" aria-hidden="true" />
                   <span>Flagged Vague Terms</span>
-                  <span className="font-mono text-xs font-medium tabular-nums text-slate-500">
+                  <span className="font-mono text-sm font-semibold tabular-nums text-slate-600">
                     ({analysis.vagueTerms.length})
                   </span>
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Click any item to locate the exact phrase inside the original message on the left.
+                <p className="mt-1 text-sm text-slate-600">
+                  Tap any term to locate it inside the original client message.
                 </p>
               </div>
               <div className="divide-y divide-slate-100">
@@ -778,16 +806,14 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                     key={term.id}
                     id={`item-${term.id}`}
                     onClick={() => setActiveQuoteId(term.id)}
-                    className={`cursor-pointer px-5 py-3.5 transition-colors hover:bg-amber-50/50 ${
-                      activeQuoteId === term.id ? 'bg-amber-50/70 ring-1 ring-inset ring-amber-500' : ''
+                    className={`cursor-pointer px-5 py-4 transition-colors hover:bg-amber-50/60 ${
+                      activeQuoteId === term.id ? 'bg-amber-50 ring-2 ring-inset ring-amber-600' : ''
                     }`}
                   >
-                    <p className="text-sm font-semibold text-slate-900">
-                      “{term.sourceQuote}”
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-600">{term.reason}</p>
-                    <p className="mt-1 text-xs text-teal-800">
-                      Suggested question: {term.suggestedQuestion}
+                    <p className="text-base font-bold text-slate-950">“{term.sourceQuote}”</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-700">{term.reason}</p>
+                    <p className="mt-1.5 text-sm font-medium text-teal-900">
+                      Ask the client: {term.suggestedQuestion}
                     </p>
                   </div>
                 ))}
@@ -806,53 +832,61 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
           {/* Editable Deliverables Checklist */}
           <section
             aria-labelledby="heading-deliverables"
-            className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white"
+            className="print-break-inside-avoid rounded-2xl border border-slate-200 bg-white overflow-hidden"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-4">
-              <div>
-                <h3 id="heading-deliverables" className="font-display text-base font-bold text-slate-900">
-                  Editable Deliverables Checklist
-                </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Track scope items you agree to deliver before starting work.
-                </p>
+            <div className="border-b border-slate-200 px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="heading-deliverables" className="font-display text-lg font-bold text-slate-950">
+                    Editable Deliverables Checklist
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">
+                    Check off, edit, add, or remove deliverables before signing off. Syncs automatically into the Auto-Reply Email below.
+                  </p>
+                </div>
+                <span className="font-mono text-sm tabular-nums font-bold text-slate-900">
+                  {completedDeliverables}/{analysis.deliverables.length} ({deliverablePercent}%)
+                </span>
               </div>
-              <span className="font-mono text-xs tabular-nums text-slate-600">
-                {completedDeliverables}/{analysis.deliverables.length} checked
-              </span>
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div
+                  className="h-full rounded-full bg-teal-700 transition-all duration-300"
+                  style={{ width: `${deliverablePercent}%` }}
+                />
+              </div>
             </div>
 
             <div className="divide-y divide-slate-100">
               {analysis.deliverables.length === 0 ? (
-                <p className="px-5 py-5 text-sm text-slate-500">
+                <p className="px-5 py-5 text-base text-slate-600">
                   No deliverables added yet. Use the field below to add one.
                 </p>
               ) : (
                 analysis.deliverables.map((d) => (
-                  <div key={d.id} className="flex items-center gap-3 px-5 py-3">
+                  <div key={d.id} className="flex items-center gap-3 px-5 py-3.5">
                     <input
                       id={`deliv-chk-${d.id}`}
                       type="checkbox"
                       checked={d.checked}
                       onChange={() => toggleDeliverable(d.id)}
-                      className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer shrink-0"
+                      className="h-5 w-5 rounded border-slate-300 text-teal-700 focus:ring-teal-600 cursor-pointer shrink-0"
                     />
                     <input
                       type="text"
                       aria-label="Deliverable item text"
                       value={d.text}
                       onChange={(e) => updateDeliverableText(d.id, e.target.value)}
-                      className={`flex-1 rounded border border-transparent bg-transparent px-1 py-0.5 text-sm focus:border-teal-600 focus:bg-white focus:outline-none ${
-                        d.checked ? 'text-slate-400 line-through' : 'text-slate-900'
+                      className={`flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-base focus:border-teal-600 focus:bg-white focus:outline-none ${
+                        d.checked ? 'text-slate-500 line-through' : 'text-slate-950 font-medium'
                       }`}
                     />
                     <span
-                      className={`text-xs font-medium whitespace-nowrap shrink-0 ${
+                      className={`text-sm font-semibold whitespace-nowrap shrink-0 hidden sm:inline ${
                         d.status === 'confirmed'
-                          ? 'text-emerald-700'
+                          ? 'text-emerald-800'
                           : d.status === 'unclear'
-                            ? 'text-amber-700'
-                            : 'text-red-700'
+                            ? 'text-amber-800'
+                            : 'text-red-800'
                       }`}
                     >
                       {d.status === 'confirmed'
@@ -865,9 +899,9 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                       type="button"
                       aria-label="Remove deliverable"
                       onClick={() => deleteDeliverable(d.id)}
-                      className="no-print rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-700"
+                      className="no-print min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"
                     >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 ))
@@ -876,7 +910,7 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
 
             <form
               onSubmit={handleAddDeliverable}
-              className="no-print flex flex-col gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3.5 sm:flex-row"
+              className="no-print flex flex-col gap-2.5 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row"
             >
               <label htmlFor="new-deliverable-input" className="sr-only">
                 Add deliverable
@@ -887,14 +921,14 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                 value={newDeliverable}
                 onChange={(e) => setNewDeliverable(e.target.value)}
                 placeholder="Add another deliverable (e.g., Responsive Contact Page)..."
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+                className="min-h-[44px] flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2 text-base text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                Add
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Add Deliverable
               </button>
             </form>
           </section>
@@ -902,25 +936,35 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
           {/* Prioritized Client Questions */}
           <section
             aria-labelledby="heading-questions"
-            className="print-break-inside-avoid rounded-xl border border-slate-200 bg-white p-5 space-y-5"
+            className="print-break-inside-avoid rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 id="heading-questions" className="font-display flex items-center gap-2 text-base font-bold text-slate-900">
-                  <HelpCircle className="h-4 w-4 text-teal-700 shrink-0" aria-hidden="true" />
+                <h3 id="heading-questions" className="font-display flex items-center gap-2 text-lg font-bold text-slate-950">
+                  <HelpCircle className="h-5 w-5 text-teal-700 shrink-0" aria-hidden="true" />
                   <span>Prioritized Client Questions</span>
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Mark questions resolved as the client replies. Copy Questions includes only open items.
+                <p className="mt-1 text-sm text-slate-600">
+                  Mark questions resolved as the client replies. Open questions automatically sync into the reply email below.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={handleCopyQuestions}
-                className="no-print inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 whitespace-nowrap shrink-0"
-              >
-                {copiedMode === 'questions' ? 'Copied!' : 'Copy open questions'}
-              </button>
+              <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowFollowUpModal(true)}
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 whitespace-nowrap shrink-0"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  Client Pop-up
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopyQuestions}
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-50 whitespace-nowrap shrink-0"
+                >
+                  {copiedMode === 'questions' ? 'Copied!' : 'Copy open'}
+                </button>
+              </div>
             </div>
 
             {renderQuestionGroup(
@@ -939,7 +983,7 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
 
             <form
               onSubmit={handleAddQuestion}
-              className="no-print flex flex-col gap-2 border-t border-slate-200 pt-4 sm:flex-row"
+              className="no-print flex flex-col gap-2.5 border-t border-slate-200 pt-4 sm:flex-row"
             >
               <label htmlFor="new-question-priority" className="sr-only">
                 Question priority
@@ -948,7 +992,7 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                 id="new-question-priority"
                 value={newQuestionPriority}
                 onChange={(e) => setNewQuestionPriority(e.target.value as QuestionPriority)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 sm:w-44"
+                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-900 sm:w-48"
               >
                 <option value="must_answer">Must answer first</option>
                 <option value="clarify_later">Clarify later</option>
@@ -962,19 +1006,28 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
                 value={newQuestion}
                 onChange={(e) => setNewQuestion(e.target.value)}
                 placeholder="Add a custom question for the client..."
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+                className="min-h-[44px] flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2 text-base text-slate-900 placeholder:text-slate-500 focus:border-teal-600 focus:outline-none"
               />
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-1 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 whitespace-nowrap shrink-0"
               >
-                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                Add
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Add Question
               </button>
             </form>
           </section>
         </div>
       </div>
+
+      {/* Full-Width Editable Auto-Reply Email Builder */}
+      <AutoReplyEmailCard analysis={analysis} />
+
+      <ClientFollowUpModal
+        isOpen={showFollowUpModal}
+        analysis={analysis}
+        onClose={() => setShowFollowUpModal(false)}
+      />
     </div>
   );
 }

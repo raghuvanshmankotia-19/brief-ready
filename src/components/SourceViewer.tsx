@@ -38,7 +38,6 @@ function findRanges(
     });
   }
 
-  // Prioritize shorter specific highlights (vague terms > unclear > confirmed) on overlap
   const priorityRank: Record<HighlightRange['kind'], number> = {
     vague: 3,
     unclear: 2,
@@ -52,15 +51,11 @@ function findRanges(
     return a.end - a.start - (b.end - b.start);
   });
 
-  // Resolve overlaps cleanly so every character renders at most once (zero duplicate text)
   const resolved: HighlightRange[] = [];
   for (const r of raw) {
     const overlaps = resolved.some((ex) => r.start < ex.end && r.end > ex.start);
     if (!overlaps) {
       resolved.push(r);
-    } else {
-      // Allow higher-priority shorter span to split only if strictly preferred; otherwise skip
-      continue;
     }
   }
   return resolved.sort((a, b) => a.start - b.start);
@@ -143,25 +138,25 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
   return (
     <aside
       aria-label="Original client request with source highlights"
-      className="rounded-xl border border-slate-200 bg-white lg:sticky lg:top-20"
+      className="rounded-2xl border border-slate-200 bg-white lg:sticky lg:top-24"
     >
       <div className="border-b border-slate-200 px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-sm font-bold text-slate-900">
+          <h2 className="font-display text-base font-bold text-slate-950">
             Original Client Request
           </h2>
-          <span className="font-mono text-xs tabular-nums text-slate-500">
+          <span className="font-mono text-sm tabular-nums text-slate-600">
             {analysis.wordCount} words
           </span>
         </div>
-        <p className="mt-1 text-xs text-slate-500">
-          Green marks verified confirmed quotes. Amber marks unclear or vague wording.
+        <p className="mt-1 text-sm text-slate-600">
+          Tap any highlighted phrase to jump to its matching requirement.
         </p>
 
         <div
           role="tablist"
           aria-label="Filter inline highlights"
-          className="mt-3 flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1"
+          className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1.5"
         >
           {filterButtons.map((btn) => (
             <button
@@ -170,10 +165,10 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
               role="tab"
               aria-selected={filter === btn.id}
               onClick={() => setFilter(btn.id)}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+              className={`min-h-[38px] rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
                 filter === btn.id
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-slate-950 shadow-xs'
+                  : 'text-slate-700 hover:text-slate-950'
               }`}
             >
               {btn.label}
@@ -182,7 +177,7 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
         </div>
       </div>
 
-      <div className="max-h-[60vh] overflow-y-auto px-5 py-5 text-[15px] leading-7 text-slate-800 whitespace-pre-wrap break-words">
+      <div className="max-h-[60vh] overflow-y-auto px-5 py-5 text-base leading-8 text-slate-900 whitespace-pre-wrap break-words">
         {segments.map((seg, idx) => {
           if (!seg.range) {
             return <span key={idx}>{seg.text}</span>;
@@ -191,15 +186,15 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
           const styleClass =
             seg.range.kind === 'confirmed'
               ? isActive
-                ? 'bg-emerald-200 text-emerald-950 ring-2 ring-emerald-600'
-                : 'bg-emerald-100 text-emerald-950 hover:bg-emerald-200/80'
+                ? 'bg-emerald-200 text-emerald-950 ring-2 ring-emerald-700'
+                : 'bg-emerald-100 text-emerald-950 hover:bg-emerald-200/90'
               : seg.range.kind === 'vague'
                 ? isActive
-                  ? 'bg-amber-300 text-amber-950 ring-2 ring-amber-600 underline decoration-amber-700 decoration-wavy underline-offset-4'
-                  : 'bg-amber-100 text-amber-950 underline decoration-amber-600 decoration-wavy underline-offset-4 hover:bg-amber-200/90'
+                  ? 'bg-amber-300 text-amber-950 ring-2 ring-amber-700 underline decoration-amber-800 decoration-wavy underline-offset-4'
+                  : 'bg-amber-100 text-amber-950 underline decoration-amber-700 decoration-wavy underline-offset-4 hover:bg-amber-200/90'
                 : isActive
-                  ? 'bg-amber-200 text-amber-950 ring-2 ring-amber-600'
-                  : 'bg-amber-50 text-amber-950 ring-1 ring-amber-300/70 hover:bg-amber-100';
+                  ? 'bg-amber-200 text-amber-950 ring-2 ring-amber-700'
+                  : 'bg-amber-50 text-amber-950 ring-1 ring-amber-400/70 hover:bg-amber-100';
 
           return (
             <button
@@ -207,7 +202,7 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
               type="button"
               title={seg.range.label}
               onClick={() => onSelectHighlight(seg.range!.itemId)}
-              className={`inline rounded px-0.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${styleClass}`}
+              className={`inline rounded px-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${styleClass}`}
             >
               {seg.text}
             </button>
@@ -215,13 +210,13 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
         })}
       </div>
 
-      <div className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500 flex flex-wrap items-center gap-x-4 gap-y-1">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-xs bg-emerald-200 ring-1 ring-emerald-400" aria-hidden="true" />
+      <div className="border-t border-slate-100 px-5 py-3.5 text-sm text-slate-700 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <span className="inline-flex items-center gap-2 font-medium">
+          <span className="inline-block h-3 w-3 rounded-xs bg-emerald-200 ring-1 ring-emerald-500" aria-hidden="true" />
           Confirmed quote
         </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-xs bg-amber-200 ring-1 ring-amber-400" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 font-medium">
+          <span className="inline-block h-3 w-3 rounded-xs bg-amber-200 ring-1 ring-amber-500" aria-hidden="true" />
           Unclear / vague term
         </span>
       </div>
