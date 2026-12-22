@@ -719,31 +719,31 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
 
           <dl className="mt-6 grid grid-cols-2 gap-3 border-t-2 border-[#121014] pt-5 sm:grid-cols-5">
             <div className="rounded-lg border-2 border-[#121014] bg-emerald-100 px-4 py-3">
-              <dt className="text-sm font-bold text-emerald-950">Confirmed</dt>
+              <dt className="text-sm font-bold text-emerald-950">✅ Confirmed</dt>
               <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-emerald-950 leading-none">
                 {analysis.confirmed.length}
               </dd>
             </div>
             <div className="rounded-lg border-2 border-[#121014] bg-[#f3cf5a] px-4 py-3">
-              <dt className="text-sm font-bold text-[#121014]">Unclear</dt>
+              <dt className="text-sm font-bold text-[#121014]">⚠️ Unclear</dt>
               <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-[#121014] leading-none">
                 {analysis.unclear.length}
               </dd>
             </div>
             <div className="rounded-lg border-2 border-[#121014] bg-red-100 px-4 py-3">
-              <dt className="text-sm font-bold text-red-950">Missing</dt>
+              <dt className="text-sm font-bold text-red-950">🚨 Missing</dt>
               <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-red-950 leading-none">
                 {analysis.missing.length}
               </dd>
             </div>
             <div className="rounded-lg border-2 border-[#121014] bg-[#ebe2f7] px-4 py-3">
-              <dt className="text-sm font-bold text-[#361c4d]">Vague terms</dt>
+              <dt className="text-sm font-bold text-[#361c4d]">🔍 Vague terms</dt>
               <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-[#361c4d] leading-none">
                 {analysis.vagueTerms.length}
               </dd>
             </div>
             <div className="rounded-lg border-2 border-[#121014] bg-[#361c4d] px-4 py-3 col-span-2 sm:col-span-1">
-              <dt className="text-sm font-bold text-[#ebe2f7]">Open questions</dt>
+              <dt className="text-sm font-bold text-[#ebe2f7]">❓ Open questions</dt>
               <dd className="font-display mt-0.5 text-3xl font-extrabold tabular-nums text-[#f3cf5a] leading-none">
                 {unresolvedCount}
               </dd>

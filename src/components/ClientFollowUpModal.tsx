@@ -131,7 +131,7 @@ export function ClientFollowUpModal({ isOpen, analysis, onClose }: ClientFollowU
               }`}
             >
               <MessageSquare className="h-4 w-4" aria-hidden="true" />
-              WhatsApp / Chat
+              💬 WhatsApp / Chat
             </button>
             <button
               type="button"
@@ -146,7 +146,7 @@ export function ClientFollowUpModal({ isOpen, analysis, onClose }: ClientFollowU
               }`}
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-              Formal Email
+              ✉️ Formal Email
             </button>
           </div>
           <span className="font-mono text-sm tabular-nums text-[#361c4d] font-bold">

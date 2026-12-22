@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import { TechMotionIcon } from './TechMotionIcon.tsx';
 
 export type WelcomeAction = 'paste' | 'sample' | 'builder';
 
@@ -27,7 +28,7 @@ const QUICK_PATHS: Array<{
 }> = [
   {
     id: 'paste',
-    title: 'Paste a Client Chat',
+    title: '💬 Paste a Client Chat',
     subtitle: 'Drop any WhatsApp, email, or rough note into the live studio deck.',
     previewNote: 'Opens the live analyzer desk and focuses the message box immediately.',
     icon: MessageSquareText,
@@ -36,7 +37,7 @@ const QUICK_PATHS: Array<{
   },
   {
     id: 'sample',
-    title: 'Run a Live Sample',
+    title: '🚀 Run a Live Sample',
     subtitle: 'See a real bakery brief broken down with inline quote verification.',
     previewNote: 'Loads our bakery request and runs full analysis so you see every feature right away.',
     icon: FileText,
@@ -45,7 +46,7 @@ const QUICK_PATHS: Array<{
   },
   {
     id: 'builder',
-    title: 'Build a Clear Brief',
+    title: '🛠️ Build a Clear Brief',
     subtitle: 'Use our 6-point guided template before sending a proposal.',
     previewNote: 'Opens the guided 6-essential form to compose a crystal-clear client request.',
     icon: ClipboardList,
@@ -93,19 +94,23 @@ export function WelcomeModal({ isOpen, onClose, onChooseAction }: WelcomeModalPr
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <div className="inline-flex -rotate-[1deg] items-center rounded-md border-2 border-[#121014] bg-[#f3cf5a] px-3 py-1 shadow-[3px_3px_0_#121014]">
-            <span className="font-display text-sm font-extrabold tracking-wider uppercase text-[#121014]">
-              RVM Solutions Studio
-            </span>
+          <div className="flex items-center gap-3 pr-10">
+            <TechMotionIcon variant="rocket" className="h-12 w-12" />
+            <div>
+              <div className="inline-flex -rotate-[1deg] items-center rounded-md border-2 border-[#121014] bg-[#f3cf5a] px-3 py-0.5 shadow-[3px_3px_0_#121014]">
+                <span className="font-display text-sm font-extrabold tracking-wider uppercase text-[#121014]">
+                  RVM Solutions Studio
+                </span>
+              </div>
+              <h2
+                id="welcome-modal-title"
+                className="font-display mt-2 text-4xl sm:text-5xl font-extrabold leading-[1.02] tracking-tight text-white"
+              >
+                Welcome to{' '}
+                <span className="text-[#ea6a47]">RVM Solutions</span>
+              </h2>
+            </div>
           </div>
-
-          <h2
-            id="welcome-modal-title"
-            className="font-display mt-3 pr-10 text-4xl sm:text-5xl font-extrabold leading-[1.02] tracking-tight text-white"
-          >
-            Welcome to{' '}
-            <span className="text-[#ea6a47]">RVM Solutions</span>
-          </h2>
           <p className="mt-2.5 max-w-lg text-sm sm:text-base leading-6 text-[#ebe2f7]">
             Turn messy WhatsApp chats and vague client emails into quote-verified project briefs,
             editable checklists, ready-to-send replies, and formatted PDFs.

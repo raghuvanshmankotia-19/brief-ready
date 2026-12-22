@@ -22,6 +22,7 @@ import { Header } from './components/Header.tsx';
 import { QuickValidationModal } from './components/QuickValidationModal.tsx';
 import { ResilientImage } from './components/ResilientImage.tsx';
 import { ReviewWorkspace } from './components/ReviewWorkspace.tsx';
+import { TechMotionIcon } from './components/TechMotionIcon.tsx';
 import { WelcomeModal, type WelcomeAction } from './components/WelcomeModal.tsx';
 import { SAMPLE_REQUESTS } from './data/samples.ts';
 import type { BriefAnalysis } from './types/brief.ts';
@@ -380,7 +381,7 @@ export default function App() {
                         : 'bg-[#ebe2f7] text-[#361c4d] hover:bg-[#f3cf5a]'
                     }`}
                   >
-                    01. Paste Request
+                    📝 01. Paste Request
                   </button>
                   <button
                     type="button"
@@ -393,7 +394,7 @@ export default function App() {
                         : 'bg-[#ebe2f7] text-[#361c4d] hover:bg-[#f3cf5a]'
                     }`}
                   >
-                    02. Quick Samples
+                    🎯 02. Quick Samples
                   </button>
                   <button
                     type="button"
@@ -406,7 +407,7 @@ export default function App() {
                         : 'bg-[#ebe2f7] text-[#361c4d] hover:bg-[#f3cf5a]'
                     }`}
                   >
-                    03. 6-Point Check ({readinessCount}/6)
+                    ✅ 03. 6-Point Check ({readinessCount}/6)
                   </button>
                 </div>
 
@@ -418,7 +419,8 @@ export default function App() {
                 >
                   {/* Top Control Ribbon */}
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#121014] bg-[#fbf3e7] px-5 py-3">
-                    <div className="flex items-center gap-2 text-sm font-bold text-[#361c4d]">
+                    <div className="flex items-center gap-2.5 text-sm font-bold text-[#361c4d]">
+                      <TechMotionIcon variant="scanner" className="h-7 w-7" />
                       <span>Live Brief Workbench</span>
                       <span aria-hidden="true">·</span>
                       <span
@@ -676,13 +678,13 @@ export default function App() {
         {/* Bold Editorial Feature Strip */}
         <div className="no-print border-b-[3px] border-[#121014] bg-[#121014] px-4 py-3 text-center text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#f3cf5a]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-1.5">
-            <span>Evidence-First Extraction</span>
+            <span>🔍 Evidence-First Extraction</span>
             <span className="text-[#ea6a47]" aria-hidden="true">•</span>
-            <span>English & Hinglish Detection</span>
+            <span>🌐 English & Hinglish Detection</span>
             <span className="text-[#ea6a47]" aria-hidden="true">•</span>
-            <span>Direct jsPDF Export</span>
+            <span>📄 Direct jsPDF Export</span>
             <span className="text-[#ea6a47]" aria-hidden="true">•</span>
-            <span>Zero Client Storage</span>
+            <span>🔐 Zero Client Storage</span>
           </div>
         </div>
 
@@ -736,15 +738,25 @@ export default function App() {
                 <div
                   aria-live="polite"
                   aria-label="Analyzing project request"
-                  className="poster-card rounded-xl bg-white p-6 space-y-4 animate-pulse"
+                  className="poster-card rounded-xl bg-white p-6 space-y-4"
                 >
-                  <div className="h-7 w-64 rounded bg-[#ebe2f7]" />
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                    <div className="lg:col-span-5 h-60 rounded-lg bg-[#fbf3e7]" />
+                  <div className="flex items-center gap-3">
+                    <TechMotionIcon variant="scanner" className="h-10 w-10" />
+                    <div>
+                      <p className="font-display text-2xl font-extrabold text-[#361c4d]">
+                        Scanning request & verifying quotes...
+                      </p>
+                      <p className="text-sm text-[#4a4252]">
+                        Checking confirmed requirements, vague terms, and missing decisions.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 animate-pulse">
+                    <div className="lg:col-span-5 h-52 rounded-lg bg-[#fbf3e7]" />
                     <div className="lg:col-span-7 space-y-3">
-                      <div className="h-24 rounded-lg bg-[#fbf3e7]" />
-                      <div className="h-24 rounded-lg bg-[#fbf3e7]" />
-                      <div className="h-14 rounded-lg bg-[#ebe2f7]" />
+                      <div className="h-20 rounded-lg bg-[#fbf3e7]" />
+                      <div className="h-20 rounded-lg bg-[#fbf3e7]" />
+                      <div className="h-12 rounded-lg bg-[#ebe2f7]" />
                     </div>
                   </div>
                 </div>
@@ -970,13 +982,11 @@ export default function App() {
               <div className="lg:col-span-7 space-y-5">
                 <div className="rounded-xl border-2 border-[#121014] bg-white p-6 text-[#121014] shadow-[5px_5px_0_#f3cf5a]">
                   <div className="flex items-start gap-4">
-                    <span className="font-display flex h-12 w-12 items-center justify-center rounded-lg border-2 border-[#121014] bg-[#f3cf5a] text-2xl font-extrabold text-[#121014] shrink-0">
-                      01
-                    </span>
+                    <TechMotionIcon variant="scanner" className="h-12 w-12" />
                     <div>
                       <h3 className="font-display flex items-center gap-2 text-2xl font-extrabold text-[#361c4d]">
                         <FileSearch className="h-5 w-5 text-[#ea6a47]" aria-hidden="true" />
-                        Evidence-first extraction
+                        01. Evidence-first extraction
                       </h3>
                       <p className="mt-1.5 text-base leading-7 text-[#2b2530]">
                         Separates goals, deliverables, features, deadlines, budgets, and constraints
@@ -988,13 +998,11 @@ export default function App() {
 
                 <div className="rounded-xl border-2 border-[#121014] bg-white p-6 text-[#121014] shadow-[5px_5px_0_#ea6a47]">
                   <div className="flex items-start gap-4">
-                    <span className="font-display flex h-12 w-12 items-center justify-center rounded-lg border-2 border-[#121014] bg-[#ea6a47] text-2xl font-extrabold text-white shrink-0">
-                      02
-                    </span>
+                    <TechMotionIcon variant="shield" className="h-12 w-12" />
                     <div>
                       <h3 className="font-display flex items-center gap-2 text-2xl font-extrabold text-[#361c4d]">
                         <ShieldCheck className="h-5 w-5 text-[#361c4d]" aria-hidden="true" />
-                        Server-side verbatim quote check
+                        02. Server-side verbatim quote check
                       </h3>
                       <p className="mt-1.5 text-base leading-7 text-[#2b2530]">
                         Checks that every cited phrase appears literally inside the client request
@@ -1002,11 +1010,11 @@ export default function App() {
                       </p>
                       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 text-sm">
                         <div className="rounded-lg border-2 border-[#121014] bg-emerald-100 p-3 text-emerald-950">
-                          <p className="font-extrabold">Match kept</p>
+                          <p className="font-extrabold">✅ Match kept</p>
                           <p className="mt-0.5">“budget is around ₹35,000” → Confirmed</p>
                         </div>
                         <div className="rounded-lg border-2 border-[#121014] bg-[#f3cf5a] p-3 text-[#121014]">
-                          <p className="font-extrabold">Paraphrase downgraded</p>
+                          <p className="font-extrabold">⚠️ Paraphrase downgraded</p>
                           <p className="mt-0.5">Guessed “Launch next Friday” → Unclear</p>
                         </div>
                       </div>
@@ -1016,13 +1024,11 @@ export default function App() {
 
                 <div className="rounded-xl border-2 border-[#121014] bg-white p-6 text-[#121014] shadow-[5px_5px_0_#ebe2f7]">
                   <div className="flex items-start gap-4">
-                    <span className="font-display flex h-12 w-12 items-center justify-center rounded-lg border-2 border-[#121014] bg-[#ebe2f7] text-2xl font-extrabold text-[#361c4d] shrink-0">
-                      03
-                    </span>
+                    <TechMotionIcon variant="gear" className="h-12 w-12" />
                     <div>
                       <h3 className="font-display flex items-center gap-2 text-2xl font-extrabold text-[#361c4d]">
                         <Layers className="h-5 w-5 text-[#ea6a47]" aria-hidden="true" />
-                        Offline English & Hinglish fallback
+                        03. Offline English & Hinglish fallback
                       </h3>
                       <p className="mt-1.5 text-base leading-7 text-[#2b2530]">
                         Runs smoothly even without an external AI key, spotting vague English and
@@ -1065,7 +1071,7 @@ export default function App() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                 <div className="poster-card-sm rounded-xl bg-[#fbf3e7] p-5">
                   <h3 className="font-display text-xl font-extrabold text-[#361c4d]">
-                    Server-only API keys
+                    🔑 Server-only API keys
                   </h3>
                   <p className="mt-1.5 text-sm leading-6 text-[#2b2530]">
                     All external requests run strictly inside Express / Vercel serverless routes.
@@ -1074,7 +1080,7 @@ export default function App() {
                 </div>
                 <div className="poster-card-sm rounded-xl bg-[#ebe2f7] p-5">
                   <h3 className="font-display text-xl font-extrabold text-[#361c4d]">
-                    Zero persistent storage
+                    🧹 Zero persistent storage
                   </h3>
                   <p className="mt-1.5 text-sm leading-6 text-[#2b2530]">
                     Client text is processed in memory with zero retention, no database, no login
@@ -1083,7 +1089,7 @@ export default function App() {
                 </div>
                 <div className="poster-card-sm rounded-xl bg-[#fef3c7] p-5">
                   <h3 className="font-display text-xl font-extrabold text-[#121014]">
-                    Validation & rate limiting
+                    🚦 Validation & rate limiting
                   </h3>
                   <p className="mt-1.5 text-sm leading-6 text-[#2b2530]">
                     64KB body caps, 10–15,000 char checks, same-origin enforcement, and per-IP
@@ -1092,7 +1098,7 @@ export default function App() {
                 </div>
                 <div className="poster-card-sm rounded-xl bg-[#fbf3e7] p-5">
                   <h3 className="font-display text-xl font-extrabold text-[#361c4d]">
-                    XSS-safe React rendering
+                    🛡️ XSS-safe React rendering
                   </h3>
                   <p className="mt-1.5 text-sm leading-6 text-[#2b2530]">
                     Highlighted quotes use plain React text nodes with strict CSP headers and zero
@@ -1107,13 +1113,16 @@ export default function App() {
         {/* Bold Coral Closing CTA Band */}
         <section className="no-print border-t-[3px] border-[#121014] bg-[#ea6a47] text-white">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-12 sm:flex-row sm:items-center sm:px-6">
-            <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-                Ready to review your next client request?
-              </h2>
-              <p className="mt-1.5 text-base font-medium text-[#fff7f4]">
-                No login, no setup, and no database — paste a message inside RVM Solutions right now.
-              </p>
+            <div className="flex items-center gap-4">
+              <TechMotionIcon variant="rocket" className="h-14 w-14 hidden sm:block" />
+              <div>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+                  Ready to review your next client request?
+                </h2>
+                <p className="mt-1.5 text-base font-medium text-[#fff7f4]">
+                  No login, no setup, and no database — paste a message inside RVM Solutions right now.
+                </p>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button

@@ -191,9 +191,9 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
   }
 
   const toneButtons: Array<{ id: ReplyTone; label: string }> = [
-    { id: 'friendly', label: 'Friendly' },
-    { id: 'professional', label: 'Professional' },
-    { id: 'firm', label: 'Firm Scope' },
+    { id: 'friendly', label: '😊 Friendly' },
+    { id: 'professional', label: '💼 Professional' },
+    { id: 'firm', label: '📐 Firm Scope' },
   ];
 
   return (

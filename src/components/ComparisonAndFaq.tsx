@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, ChevronDown, Minus } from 'lucide-react';
+import { TechMotionIcon } from './TechMotionIcon.tsx';
 
 const COMPARISON_ROWS = [
   {
@@ -37,7 +38,7 @@ const COMPARISON_ROWS = [
 const PERSONAS = [
   {
     id: 'freelancers',
-    tab: 'Freelancers',
+    tab: '💻 Freelancers',
     role: 'Freelance Developers & Designers',
     headline: 'Stop quoting blind on half-finished WhatsApp messages.',
     detail:
@@ -53,7 +54,7 @@ const PERSONAS = [
   },
   {
     id: 'studios',
-    tab: 'Small Studios',
+    tab: '🏢 Small Studios',
     role: 'Small Web & Product Studios',
     headline: 'Hand every designer and developer the same verified dossier.',
     detail:
@@ -69,7 +70,7 @@ const PERSONAS = [
   },
   {
     id: 'builders',
-    tab: 'Campus Builders',
+    tab: '🎓 Campus Builders',
     role: 'Student Builders & Hackathon Teams',
     headline: 'Turn local shop & startup pitches into real project specs.',
     detail:
@@ -258,6 +259,7 @@ export function ComparisonAndFaq() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-24">
               <div className="poster-card plum-dots rounded-xl p-6 text-white">
+                <TechMotionIcon variant="scanner" className="h-12 w-12 mb-3" />
                 <p className="text-sm font-bold text-[#f3cf5a]">Quick answers</p>
                 <h2
                   id="faq-heading"
