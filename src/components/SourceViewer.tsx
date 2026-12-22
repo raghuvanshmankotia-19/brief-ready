@@ -138,25 +138,25 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
   return (
     <aside
       aria-label="Original client request with source highlights"
-      className="rounded-2xl border border-slate-200 bg-white lg:sticky lg:top-24"
+      className="poster-card overflow-hidden rounded-xl bg-white lg:sticky lg:top-24"
     >
-      <div className="border-b border-slate-200 px-5 py-4">
+      <div className="border-b-2 border-[#121014] bg-[#ebe2f7] px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-base font-bold text-slate-950">
+          <h2 className="font-display text-xl font-extrabold text-[#361c4d]">
             Original Client Request
           </h2>
-          <span className="font-mono text-sm tabular-nums text-slate-600">
+          <span className="font-mono text-sm font-bold tabular-nums text-[#361c4d]">
             {analysis.wordCount} words
           </span>
         </div>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-[#2b2530]">
           Tap any highlighted phrase to jump to its matching requirement.
         </p>
 
         <div
           role="tablist"
           aria-label="Filter inline highlights"
-          className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl bg-slate-100 p-1.5"
+          className="mt-3 flex flex-wrap items-center gap-1.5 rounded-lg border-2 border-[#121014] bg-white p-1"
         >
           {filterButtons.map((btn) => (
             <button
@@ -165,10 +165,10 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
               role="tab"
               aria-selected={filter === btn.id}
               onClick={() => setFilter(btn.id)}
-              className={`min-h-[38px] rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${
+              className={`min-h-[38px] rounded-md px-3 py-1.5 text-sm font-bold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[#361c4d] ${
                 filter === btn.id
-                  ? 'bg-white text-slate-950 shadow-xs'
-                  : 'text-slate-700 hover:text-slate-950'
+                  ? 'bg-[#361c4d] text-[#f3cf5a]'
+                  : 'text-[#121014] hover:bg-[#fbf3e7]'
               }`}
             >
               {btn.label}
@@ -177,7 +177,7 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
         </div>
       </div>
 
-      <div className="max-h-[60vh] overflow-y-auto px-5 py-5 text-base leading-8 text-slate-900 whitespace-pre-wrap break-words">
+      <div className="max-h-[60vh] overflow-y-auto px-5 py-5 text-base leading-8 text-[#121014] whitespace-pre-wrap break-words bg-[#fffcf7]">
         {segments.map((seg, idx) => {
           if (!seg.range) {
             return <span key={idx}>{seg.text}</span>;
@@ -186,15 +186,15 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
           const styleClass =
             seg.range.kind === 'confirmed'
               ? isActive
-                ? 'bg-emerald-200 text-emerald-950 ring-2 ring-emerald-700'
+                ? 'bg-emerald-200 text-emerald-950 ring-2 ring-[#121014]'
                 : 'bg-emerald-100 text-emerald-950 hover:bg-emerald-200/90'
               : seg.range.kind === 'vague'
                 ? isActive
-                  ? 'bg-amber-300 text-amber-950 ring-2 ring-amber-700 underline decoration-amber-800 decoration-wavy underline-offset-4'
-                  : 'bg-amber-100 text-amber-950 underline decoration-amber-700 decoration-wavy underline-offset-4 hover:bg-amber-200/90'
+                  ? 'bg-[#f3cf5a] text-[#121014] ring-2 ring-[#121014] underline decoration-[#ea6a47] decoration-wavy underline-offset-4'
+                  : 'bg-[#fef3c7] text-[#121014] underline decoration-[#cf5230] decoration-wavy underline-offset-4 hover:bg-[#f3cf5a]/75'
                 : isActive
-                  ? 'bg-amber-200 text-amber-950 ring-2 ring-amber-700'
-                  : 'bg-amber-50 text-amber-950 ring-1 ring-amber-400/70 hover:bg-amber-100';
+                  ? 'bg-[#f3cf5a] text-[#121014] ring-2 ring-[#121014]'
+                  : 'bg-amber-50 text-amber-950 ring-1 ring-amber-500/80 hover:bg-amber-100';
 
           return (
             <button
@@ -202,7 +202,7 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
               type="button"
               title={seg.range.label}
               onClick={() => onSelectHighlight(seg.range!.itemId)}
-              className={`inline rounded px-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-teal-700 ${styleClass}`}
+              className={`inline rounded px-1 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#361c4d] ${styleClass}`}
             >
               {seg.text}
             </button>
@@ -210,13 +210,13 @@ export function SourceViewer({ analysis, activeQuoteId, onSelectHighlight }: Sou
         })}
       </div>
 
-      <div className="border-t border-slate-100 px-5 py-3.5 text-sm text-slate-700 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span className="inline-flex items-center gap-2 font-medium">
-          <span className="inline-block h-3 w-3 rounded-xs bg-emerald-200 ring-1 ring-emerald-500" aria-hidden="true" />
+      <div className="border-t-2 border-[#121014] bg-[#fbf3e7] px-5 py-3 text-sm text-[#121014] flex flex-wrap items-center gap-x-5 gap-y-2">
+        <span className="inline-flex items-center gap-2 font-semibold">
+          <span className="inline-block h-3.5 w-3.5 rounded-xs border border-[#121014] bg-emerald-200" aria-hidden="true" />
           Confirmed quote
         </span>
-        <span className="inline-flex items-center gap-2 font-medium">
-          <span className="inline-block h-3 w-3 rounded-xs bg-amber-200 ring-1 ring-amber-500" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 font-semibold">
+          <span className="inline-block h-3.5 w-3.5 rounded-xs border border-[#121014] bg-[#f3cf5a]" aria-hidden="true" />
           Unclear / vague term
         </span>
       </div>

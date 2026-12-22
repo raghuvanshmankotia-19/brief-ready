@@ -199,19 +199,19 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
   return (
     <section
       aria-labelledby="heading-auto-reply"
-      className="print-break-inside-avoid rounded-2xl border border-slate-200 bg-white overflow-hidden"
+      className="print-break-inside-avoid poster-card rounded-xl bg-white overflow-hidden"
     >
-      <div className="border-b border-slate-200 bg-slate-50 px-5 py-4 sm:px-6">
+      <div className="border-b-2 border-[#121014] bg-[#ebe2f7] px-5 py-4 sm:px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3
               id="heading-auto-reply"
-              className="font-display flex items-center gap-2 text-lg font-bold text-slate-950"
+              className="font-display flex items-center gap-2 text-2xl font-extrabold text-[#361c4d]"
             >
-              <Mail className="h-5 w-5 text-teal-700 shrink-0" aria-hidden="true" />
+              <Mail className="h-5 w-5 text-[#ea6a47] shrink-0" aria-hidden="true" />
               Auto-Reply Email Builder
             </h3>
-            <p className="mt-1 text-sm text-slate-700">
+            <p className="mt-1 text-sm text-[#2b2530]">
               Automatically builds a ready-to-send reply email using your confirmed scope, deliverables checklist, and open questions. Edit freely before copying.
             </p>
           </div>
@@ -219,7 +219,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
             <button
               type="button"
               onClick={handleRegenerate}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 whitespace-nowrap shrink-0"
+              className="poster-btn inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-sm font-bold text-[#121014] hover:bg-[#f3cf5a] whitespace-nowrap shrink-0"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Sync from Brief
@@ -230,8 +230,8 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
         {/* Tone Selector & Names */}
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <span className="block text-sm font-semibold text-slate-800 mb-1.5">Email tone</span>
-            <div className="flex rounded-xl bg-slate-200/80 p-1 gap-1">
+            <span className="block text-sm font-bold text-[#121014] mb-1.5">Email tone</span>
+            <div className="flex rounded-lg border-2 border-[#121014] bg-white p-1 gap-1">
               {toneButtons.map((btn) => (
                 <button
                   key={btn.id}
@@ -240,10 +240,10 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
                     setTone(btn.id);
                     setIsCustomEdited(false);
                   }}
-                  className={`flex-1 rounded-lg px-2 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`flex-1 rounded-md px-2 py-2 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap ${
                     tone === btn.id
-                      ? 'bg-white text-slate-950 shadow-xs'
-                      : 'text-slate-700 hover:text-slate-950'
+                      ? 'bg-[#361c4d] text-[#f3cf5a]'
+                      : 'text-[#121014] hover:bg-[#fbf3e7]'
                   }`}
                 >
                   {btn.label}
@@ -253,7 +253,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
           </div>
 
           <div>
-            <label htmlFor="reply-client-name" className="block text-sm font-semibold text-slate-800 mb-1.5">
+            <label htmlFor="reply-client-name" className="block text-sm font-bold text-[#121014] mb-1.5">
               Client name (optional)
             </label>
             <input
@@ -262,12 +262,12 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
               placeholder="e.g., Aman"
-              className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+              className="w-full min-h-[42px] rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2 text-base text-[#121014] placeholder:text-[#7c7188] focus:border-[#ea6a47] focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="reply-sender-name" className="block text-sm font-semibold text-slate-800 mb-1.5">
+            <label htmlFor="reply-sender-name" className="block text-sm font-bold text-[#121014] mb-1.5">
               Your name (optional)
             </label>
             <input
@@ -276,14 +276,14 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
               value={senderName}
               onChange={(e) => setSenderName(e.target.value)}
               placeholder="e.g., Raghuvansh"
-              className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+              className="w-full min-h-[42px] rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2 text-base text-[#121014] placeholder:text-[#7c7188] focus:border-[#ea6a47] focus:outline-none"
             />
           </div>
         </div>
 
         {/* Include toggles */}
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-800">
-          <label className="inline-flex items-center gap-2 cursor-pointer font-medium">
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#121014]">
+          <label className="inline-flex items-center gap-2 cursor-pointer font-semibold">
             <input
               type="checkbox"
               checked={includeConfirmed}
@@ -291,11 +291,11 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
                 setIncludeConfirmed(e.target.checked);
                 setIsCustomEdited(false);
               }}
-              className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+              className="h-4 w-4 rounded border-2 border-[#121014] text-[#361c4d] accent-[#361c4d]"
             />
             Include confirmed scope
           </label>
-          <label className="inline-flex items-center gap-2 cursor-pointer font-medium">
+          <label className="inline-flex items-center gap-2 cursor-pointer font-semibold">
             <input
               type="checkbox"
               checked={includeDeliverables}
@@ -303,11 +303,11 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
                 setIncludeDeliverables(e.target.checked);
                 setIsCustomEdited(false);
               }}
-              className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+              className="h-4 w-4 rounded border-2 border-[#121014] text-[#361c4d] accent-[#361c4d]"
             />
             Include deliverables checklist
           </label>
-          <label className="inline-flex items-center gap-2 cursor-pointer font-medium">
+          <label className="inline-flex items-center gap-2 cursor-pointer font-semibold">
             <input
               type="checkbox"
               checked={includeQuestions}
@@ -315,7 +315,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
                 setIncludeQuestions(e.target.checked);
                 setIsCustomEdited(false);
               }}
-              className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+              className="h-4 w-4 rounded border-2 border-[#121014] text-[#361c4d] accent-[#361c4d]"
             />
             Include open questions
           </label>
@@ -325,7 +325,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
       {/* Editable Subject & Body */}
       <div className="p-5 sm:p-6 space-y-4">
         <div>
-          <label htmlFor="reply-subject" className="block text-sm font-semibold text-slate-800 mb-1.5">
+          <label htmlFor="reply-subject" className="block text-sm font-bold text-[#121014] mb-1.5">
             Email subject
           </label>
           <input
@@ -336,12 +336,12 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
               setSubject(e.target.value);
               setIsCustomEdited(true);
             }}
-            className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-2.5 text-base font-medium text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-100"
+            className="w-full min-h-[44px] rounded-lg border-2 border-[#121014] bg-[#fffcf7] px-4 py-2.5 text-base font-semibold text-[#121014] focus:border-[#ea6a47] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="reply-body" className="block text-sm font-semibold text-slate-800 mb-1.5">
+          <label htmlFor="reply-body" className="block text-sm font-bold text-[#121014] mb-1.5">
             Email message (editable)
           </label>
           <textarea
@@ -352,7 +352,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
               setBody(e.target.value);
               setIsCustomEdited(true);
             }}
-            className="w-full resize-y rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-3.5 text-base leading-7 text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-100"
+            className="w-full resize-y rounded-lg border-2 border-[#121014] bg-[#fffcf7] px-4 py-3.5 text-base leading-7 text-[#121014] focus:border-[#ea6a47] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -360,7 +360,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
           <button
             type="button"
             onClick={handleCopyAll}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm sm:text-[15px] font-semibold text-white shadow-sm transition-colors hover:bg-teal-800 whitespace-nowrap"
+            className="poster-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#ea6a47] px-5 py-2.5 text-sm sm:text-[15px] font-bold text-white hover:bg-[#cf5230] whitespace-nowrap"
           >
             {copiedState === 'all' ? (
               <>
@@ -378,7 +378,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
           <button
             type="button"
             onClick={handleCopySubject}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm sm:text-[15px] font-semibold text-slate-900 transition-colors hover:bg-slate-50 whitespace-nowrap"
+            className="poster-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#f3cf5a] px-5 py-2.5 text-sm sm:text-[15px] font-bold text-[#121014] hover:bg-[#e5be41] whitespace-nowrap"
           >
             {copiedState === 'subject' ? 'Subject Copied!' : 'Copy Subject'}
           </button>
@@ -386,7 +386,7 @@ export function AutoReplyEmailCard({ analysis }: AutoReplyEmailCardProps) {
           <button
             type="button"
             onClick={handleDownloadTxt}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm sm:text-[15px] font-semibold text-slate-900 transition-colors hover:bg-slate-50 whitespace-nowrap"
+            className="poster-btn inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm sm:text-[15px] font-bold text-[#121014] hover:bg-[#fbf3e7] whitespace-nowrap"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             Download .txt

@@ -85,6 +85,9 @@ export interface SampleRequest {
   id: string;
   title: string;
   context: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  imagePosition?: string;
   clientMessage: string;
   expectedHighlights: {
     confirmed: string[];

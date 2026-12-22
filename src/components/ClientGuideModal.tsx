@@ -103,23 +103,23 @@ export function ClientGuideModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 sm:p-5 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#121014]/70 p-3 sm:p-5 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-modal-title"
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+        className="poster-card flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 bg-slate-950 px-5 py-5 text-white sm:px-6">
+        <div className="plum-dots flex items-start justify-between gap-4 border-b-[3px] border-[#121014] px-5 py-5 text-white sm:px-6">
           <div>
-            <h2 id="guide-modal-title" className="font-display text-lg sm:text-xl font-bold tracking-tight">
+            <h2 id="guide-modal-title" className="font-display text-2xl font-extrabold tracking-tight text-[#f3cf5a]">
               Client Request Guide & Builder
             </h2>
-            <p className="mt-1 text-sm leading-6 text-slate-300">
+            <p className="mt-1 text-sm leading-6 text-[#ebe2f7]">
               See what details prevent misunderstandings — or fill the form below to build a clear project request.
             </p>
           </div>
@@ -127,71 +127,71 @@ export function ClientGuideModal({
             type="button"
             onClick={onClose}
             aria-label="Close guide modal"
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white shrink-0"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border-2 border-white/30 text-white transition-colors hover:bg-[#ea6a47] hover:border-[#121014] shrink-0"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Modal Tab Switcher */}
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center gap-2 border-b-2 border-[#121014] bg-[#fbf3e7] px-5 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => setTab('guide')}
-            className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg border-2 px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
               tab === 'guide'
-                ? 'bg-white text-slate-950 shadow-xs ring-1 ring-slate-300'
-                : 'text-slate-700 hover:bg-slate-200/60 hover:text-slate-950'
+                ? 'border-[#121014] bg-[#f3cf5a] text-[#121014]'
+                : 'border-transparent text-[#361c4d] hover:border-[#121014]/30 hover:bg-white'
             }`}
           >
-            <FileText className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <FileText className="h-4 w-4" aria-hidden="true" />
             What to Include (6 Essentials)
           </button>
           <button
             type="button"
             onClick={() => setTab('builder')}
-            className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex min-h-[42px] items-center gap-2 rounded-lg border-2 px-4 py-2 text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
               tab === 'builder'
-                ? 'bg-white text-slate-950 shadow-xs ring-1 ring-slate-300'
-                : 'text-slate-700 hover:bg-slate-200/60 hover:text-slate-950'
+                ? 'border-[#121014] bg-[#f3cf5a] text-[#121014]'
+                : 'border-transparent text-[#361c4d] hover:border-[#121014]/30 hover:bg-white'
             }`}
           >
-            <ClipboardList className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            <ClipboardList className="h-4 w-4" aria-hidden="true" />
             Build a Clear Request
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="flex-1 overflow-y-auto bg-[#fffcf7] px-5 py-5 sm:px-6">
           {tab === 'guide' ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-teal-200 bg-teal-50/80 px-4 py-3.5 text-sm leading-6 text-teal-950">
-                <strong className="font-semibold">Good to know:</strong> You can still paste rough WhatsApp messages anytime — BriefReady finds the gaps automatically. This guide shows clients what helps most.
+              <div className="rounded-lg border-2 border-[#121014] bg-[#ebe2f7] px-4 py-3.5 text-sm leading-6 text-[#121014]">
+                <strong className="font-bold text-[#361c4d]">Good to know:</strong> You can still paste rough WhatsApp messages anytime — BriefReady finds the gaps automatically. This guide shows clients what helps most.
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {GUIDE_SECTIONS.map((sec) => (
                   <div
                     key={sec.title}
-                    className="rounded-xl border border-slate-200 bg-white p-4 flex flex-col gap-3"
+                    className="rounded-lg border-2 border-[#121014] bg-white p-4 flex flex-col gap-3"
                   >
                     <div>
-                      <h3 className="font-display text-[15px] font-bold text-slate-950">
+                      <h3 className="font-display text-xl font-extrabold text-[#361c4d]">
                         {sec.title}
                       </h3>
-                      <p className="mt-1 text-sm leading-6 text-slate-700">{sec.why}</p>
+                      <p className="mt-1 text-sm leading-6 text-[#2b2530]">{sec.why}</p>
                     </div>
                     <div className="mt-auto space-y-2 text-sm">
-                      <div className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-950">
-                        <AlertCircle className="mt-0.5 h-4 w-4 text-amber-700 shrink-0" aria-hidden="true" />
+                      <div className="flex items-start gap-2 rounded-md border border-[#121014]/25 bg-[#fef3c7] px-3 py-2 text-[#121014]">
+                        <AlertCircle className="mt-0.5 h-4 w-4 text-[#b45309] shrink-0" aria-hidden="true" />
                         <span>
-                          <strong className="font-semibold">Vague:</strong> {sec.vague}
+                          <strong className="font-bold">Vague:</strong> {sec.vague}
                         </span>
                       </div>
-                      <div className="flex items-start gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-emerald-950">
+                      <div className="flex items-start gap-2 rounded-md border border-[#121014]/25 bg-emerald-50 px-3 py-2 text-emerald-950">
                         <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
                         <span>
-                          <strong className="font-semibold">Clear:</strong> {sec.clear}
+                          <strong className="font-bold">Clear:</strong> {sec.clear}
                         </span>
                       </div>
                     </div>
@@ -201,13 +201,13 @@ export function ClientGuideModal({
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-sm leading-6 text-slate-700">
+              <p className="text-sm leading-6 text-[#2b2530]">
                 Fill in whatever you know right now. Leave unknown fields blank — BriefReady will automatically mark them <strong>“To be confirmed”</strong> and create questions for them.
               </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label htmlFor="bld-type" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-type" className="block text-sm font-bold text-[#121014]">
                     What are we building?
                   </label>
                   <input
@@ -216,12 +216,12 @@ export function ClientGuideModal({
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
                     placeholder="e.g., a 5-page website for a family bakery in Shimla"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="bld-goal" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-goal" className="block text-sm font-bold text-[#121014]">
                     Primary goal
                   </label>
                   <input
@@ -230,12 +230,12 @@ export function ClientGuideModal({
                     value={goal}
                     onChange={(e) => setGoal(e.target.value)}
                     placeholder="e.g., receive custom cake orders via WhatsApp"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="bld-audience" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-audience" className="block text-sm font-bold text-[#121014]">
                     Target audience
                   </label>
                   <input
@@ -244,12 +244,12 @@ export function ClientGuideModal({
                     value={audience}
                     onChange={(e) => setAudience(e.target.value)}
                     placeholder="e.g., local families ordering on mobile"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label htmlFor="bld-features" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-features" className="block text-sm font-bold text-[#121014]">
                     Pages, screens & key features
                   </label>
                   <textarea
@@ -258,12 +258,12 @@ export function ClientGuideModal({
                     value={features}
                     onChange={(e) => setFeatures(e.target.value)}
                     placeholder="e.g., Home, Menu gallery, Custom Order form, WhatsApp button, Google Maps location"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="bld-deadline" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-deadline" className="block text-sm font-bold text-[#121014]">
                     Target deadline (optional)
                   </label>
                   <input
@@ -272,12 +272,12 @@ export function ClientGuideModal({
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
                     placeholder="e.g., by May 25, 2026"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="bld-budget" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-budget" className="block text-sm font-bold text-[#121014]">
                     Budget range (optional)
                   </label>
                   <input
@@ -286,12 +286,12 @@ export function ClientGuideModal({
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                     placeholder="e.g., ₹25,000 – ₹35,000"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="bld-assets" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-assets" className="block text-sm font-bold text-[#121014]">
                     Logo, photos & text owner
                   </label>
                   <input
@@ -300,12 +300,12 @@ export function ClientGuideModal({
                     value={assets}
                     onChange={(e) => setAssets(e.target.value)}
                     placeholder="e.g., Client has logo & photos"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="bld-constraints" className="block text-sm font-semibold text-slate-900">
+                  <label htmlFor="bld-constraints" className="block text-sm font-bold text-[#121014]">
                     Domain, hosting or preferences
                   </label>
                   <input
@@ -314,15 +314,15 @@ export function ClientGuideModal({
                     value={constraints}
                     onChange={(e) => setConstraints(e.target.value)}
                     placeholder="e.g., Mobile-first, no login needed"
-                    className="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-base text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="mt-1.5 w-full rounded-lg border-2 border-[#121014] bg-white px-3.5 py-2.5 text-base text-[#121014] focus:border-[#ea6a47] focus:outline-none"
                   />
                 </div>
               </div>
 
               {composed && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="text-sm font-semibold text-slate-800">Live preview</p>
-                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-slate-700">
+                <div className="rounded-lg border-2 border-[#121014] bg-[#ebe2f7] p-4">
+                  <p className="text-sm font-bold text-[#361c4d]">Live preview</p>
+                  <p className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-[#121014]">
                     {composed}
                   </p>
                 </div>
@@ -332,11 +332,11 @@ export function ClientGuideModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#121014] bg-[#fbf3e7] px-5 py-4 sm:px-6">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+            className="poster-btn min-h-[44px] rounded-lg bg-white px-5 py-2 text-sm font-bold text-[#121014] hover:bg-[#ebe2f7]"
           >
             Close
           </button>
@@ -345,7 +345,7 @@ export function ClientGuideModal({
             <button
               type="button"
               onClick={() => setTab('builder')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+              className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#ea6a47] px-5 py-2 text-sm font-bold text-white hover:bg-[#cf5230]"
             >
               Open Guided Request Builder
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -359,7 +359,7 @@ export function ClientGuideModal({
                   onInsertRequest(composed, false);
                   onClose();
                 }}
-                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 disabled:opacity-50"
+                className="poster-btn min-h-[44px] rounded-lg bg-[#f3cf5a] px-5 py-2 text-sm font-bold text-[#121014] hover:bg-[#e5be41] disabled:opacity-50"
               >
                 Insert into Box
               </button>
@@ -370,7 +370,7 @@ export function ClientGuideModal({
                   onInsertRequest(composed, true);
                   onClose();
                 }}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-50"
+                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#ea6a47] px-5 py-2 text-sm font-bold text-white hover:bg-[#cf5230] disabled:opacity-50"
               >
                 Insert & Analyze Now
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
