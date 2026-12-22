@@ -9,7 +9,7 @@ export function buildBriefMarkdown(analysis: BriefAnalysis): string {
 
   lines.push(`# ${analysis.overview.projectTitle} — Project Brief (Draft)`);
   lines.push('');
-  lines.push(`> Prepared with BriefReady · ${analysis.engineLabel} · Review before sending to client`);
+  lines.push(`> Prepared with RVM Solutions · ${analysis.engineLabel} · Review before sending to client`);
   lines.push('');
   lines.push('## Project Overview');
   lines.push(`- **Summary:** ${analysis.overview.summary}`);
@@ -103,7 +103,7 @@ export function buildBriefMarkdown(analysis: BriefAnalysis): string {
   lines.push('');
 
   lines.push('---');
-  lines.push('Generated locally on demand by BriefReady. No client text is stored permanently.');
+  lines.push('Generated locally on demand by RVM Solutions. No client text is stored permanently.');
 
   return lines.join('\n');
 }

@@ -144,7 +144,7 @@ export default async function handler(req: VercelRequest, res: ServerResponse) {
   }
   if (trimmed.length < MIN_REQUEST_CHARS) {
     sendJson(res, 400, {
-      error: `That message is a bit too short (${trimmed.length} chars). Add at least a full sentence so BriefReady can extract requirements accurately.`,
+      error: `That message is a bit too short (${trimmed.length} chars). Add at least a full sentence so RVM Solutions can extract requirements accurately.`,
     });
     return;
   }
@@ -176,10 +176,10 @@ export default async function handler(req: VercelRequest, res: ServerResponse) {
     sendJson(res, 200, analysis);
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Unknown error';
-    console.error('[BriefReady] AI analysis failed, falling back to rule-based engine:', message.slice(0, 120));
+    console.error('[RVM Solutions] AI analysis failed, falling back to rule-based engine:', message.slice(0, 120));
     const fallback = runRuleBasedAnalysis(trimmed);
     fallback.fallbackNotice =
-      'Live AI analysis was temporarily unavailable, so BriefReady completed your review using the deterministic rule-based analyzer.';
+      'Live AI analysis was temporarily unavailable, so RVM Solutions completed your review using the deterministic rule-based analyzer.';
     sendJson(res, 200, fallback);
   }
 }

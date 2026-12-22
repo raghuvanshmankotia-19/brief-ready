@@ -161,7 +161,7 @@ app.post('/api/analyze', analyzeRateLimiter, async (req: Request, res: Response)
 
   if (trimmed.length < MIN_REQUEST_CHARS) {
     res.status(400).json({
-      error: `That message is a bit too short (${trimmed.length} chars). Add at least a full sentence so BriefReady can extract requirements accurately.`,
+      error: `That message is a bit too short (${trimmed.length} chars). Add at least a full sentence so RVM Solutions can extract requirements accurately.`,
     });
     return;
   }
@@ -196,11 +196,11 @@ app.post('/api/analyze', analyzeRateLimiter, async (req: Request, res: Response)
   } catch (err) {
     // Do NOT log raw client request text or credentials
     const message = err instanceof Error ? err.message : 'Unknown error';
-    console.error('[BriefReady] AI analysis failed, falling back to rule-based engine:', message.slice(0, 120));
+    console.error('[RVM Solutions] AI analysis failed, falling back to rule-based engine:', message.slice(0, 120));
 
     const fallback = runRuleBasedAnalysis(trimmed);
     fallback.fallbackNotice =
-      'Live AI analysis was temporarily unavailable, so BriefReady completed your review using the deterministic rule-based analyzer.';
+      'Live AI analysis was temporarily unavailable, so RVM Solutions completed your review using the deterministic rule-based analyzer.';
     res.json(fallback);
   }
 });
@@ -227,11 +227,11 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`BriefReady server running on http://localhost:${PORT} (${IS_PROD ? 'production' : 'development'})`);
+    console.log(`RVM Solutions server running on http://localhost:${PORT} (${IS_PROD ? 'production' : 'development'})`);
   });
 }
 
 startServer().catch((err) => {
-  console.error('Failed to start BriefReady server:', err);
+  console.error('Failed to start RVM Solutions server:', err);
   process.exit(1);
 });

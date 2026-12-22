@@ -104,7 +104,7 @@ const BRIEF_SCHEMA = {
   required: ['overview', 'confirmed', 'unclear', 'missing', 'vagueTerms', 'deliverables', 'questions'],
 };
 
-const SYSTEM_INSTRUCTION = `You are BriefReady, a strict evidence-first project brief reviewer for freelancers and small teams.
+const SYSTEM_INSTRUCTION = `You are RVM Solutions, a strict evidence-first project brief reviewer for freelancers and small teams.
 Your job is to inspect a raw client project request (English or Hinglish / mixed English-Hindi) and produce an accurate, conservative JSON brief.
 
 CRITICAL NON-NEGOTIABLE RULES:

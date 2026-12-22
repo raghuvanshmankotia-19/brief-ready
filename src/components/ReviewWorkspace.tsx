@@ -626,90 +626,94 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
               </p>
             </div>
 
-            <div className="no-print flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={handleCopyBrief}
-                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#ea6a47] px-4 py-2 text-sm font-bold text-white hover:bg-[#cf5230] whitespace-nowrap shrink-0"
-              >
-                {copiedMode === 'brief' ? (
-                  <>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    Brief Copied
-                  </>
-                ) : (
-                  <>
-                    <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
-                    Copy Brief
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#361c4d] px-4 py-2 text-sm font-bold text-[#f3cf5a] hover:bg-[#4b2a68] whitespace-nowrap shrink-0"
-              >
-                {pdfExported ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-                    PDF Saved
-                  </>
-                ) : (
-                  <>
-                    <FileDown className="h-4 w-4" aria-hidden="true" />
-                    Download PDF
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyQuestions}
-                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#f3cf5a] px-4 py-2 text-sm font-bold text-[#121014] hover:bg-[#e5be41] whitespace-nowrap shrink-0"
-              >
-                {copiedMode === 'questions' ? (
-                  <>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    Copied
-                  </>
-                ) : (
-                  <>
-                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                    Copy Questions
-                  </>
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadMarkdown}
-                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#121014] hover:bg-[#fbf3e7] whitespace-nowrap shrink-0"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                .md Brief
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadJson}
-                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#121014] hover:bg-[#fbf3e7] whitespace-nowrap shrink-0"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                JSON
-              </button>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="poster-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-[#121014] hover:bg-[#fbf3e7] whitespace-nowrap shrink-0"
-              >
-                <Printer className="h-4 w-4" aria-hidden="true" />
-                Print
-              </button>
-              <button
-                type="button"
-                onClick={onReset}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-bold text-[#361c4d] transition-colors hover:bg-[#ebe2f7] whitespace-nowrap shrink-0"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                Reset
-              </button>
+            <div className="no-print flex flex-col gap-2 shrink-0 rounded-xl border-2 border-[#121014] bg-[#fbf3e7] p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopyBrief}
+                  className="poster-btn inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg bg-[#ea6a47] px-4 py-2 text-sm font-bold text-white hover:bg-[#cf5230] whitespace-nowrap shrink-0"
+                >
+                  {copiedMode === 'brief' ? (
+                    <>
+                      <Check className="h-4 w-4" aria-hidden="true" />
+                      Brief Copied
+                    </>
+                  ) : (
+                    <>
+                      <ClipboardCopy className="h-4 w-4" aria-hidden="true" />
+                      Copy Brief
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  className="poster-btn inline-flex min-h-[44px] flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg bg-[#361c4d] px-4 py-2 text-sm font-bold text-[#f3cf5a] hover:bg-[#4b2a68] whitespace-nowrap shrink-0"
+                >
+                  {pdfExported ? (
+                    <>
+                      <Check className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+                      PDF Saved
+                    </>
+                  ) : (
+                    <>
+                      <FileDown className="h-4 w-4" aria-hidden="true" />
+                      Download PDF
+                    </>
+                  )}
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handleCopyQuestions}
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border-2 border-[#121014] bg-[#f3cf5a] px-3 py-1.5 text-xs font-bold text-[#121014] hover:bg-[#e5be41] whitespace-nowrap shrink-0"
+                >
+                  {copiedMode === 'questions' ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+                      Questions
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadMarkdown}
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-md border-2 border-[#121014] bg-white px-2.5 py-1.5 text-xs font-bold text-[#121014] hover:bg-[#ebe2f7] whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  .md
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadJson}
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-md border-2 border-[#121014] bg-white px-2.5 py-1.5 text-xs font-bold text-[#121014] hover:bg-[#ebe2f7] whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  JSON
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-md border-2 border-[#121014] bg-white px-2.5 py-1.5 text-xs font-bold text-[#121014] hover:bg-[#ebe2f7] whitespace-nowrap shrink-0"
+                >
+                  <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                  Print
+                </button>
+                <button
+                  type="button"
+                  onClick={onReset}
+                  className="inline-flex min-h-[38px] items-center gap-1 rounded-md px-2.5 py-1.5 text-xs font-bold text-[#361c4d] hover:bg-[#ebe2f7] whitespace-nowrap shrink-0"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  Reset
+                </button>
+              </div>
             </div>
           </div>
 
@@ -768,7 +772,7 @@ export function ReviewWorkspace({ analysis, onChange, onReset }: ReviewWorkspace
               Key Project Details
             </h3>
             <p className="mt-1 text-sm text-[#4a4252]">
-              Unstated fields stay marked “To be confirmed” — BriefReady never guesses values.
+              Unstated fields stay marked “To be confirmed” — RVM Solutions never guesses values.
             </p>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>

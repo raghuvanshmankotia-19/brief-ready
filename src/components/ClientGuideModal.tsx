@@ -166,7 +166,7 @@ export function ClientGuideModal({
           {tab === 'guide' ? (
             <div className="space-y-4">
               <div className="rounded-lg border-2 border-[#121014] bg-[#ebe2f7] px-4 py-3.5 text-sm leading-6 text-[#121014]">
-                <strong className="font-bold text-[#361c4d]">Good to know:</strong> You can still paste rough WhatsApp messages anytime — BriefReady finds the gaps automatically. This guide shows clients what helps most.
+                <strong className="font-bold text-[#361c4d]">Good to know:</strong> You can still paste rough WhatsApp messages anytime — RVM Solutions finds the gaps automatically. This guide shows clients what helps most.
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -202,7 +202,7 @@ export function ClientGuideModal({
           ) : (
             <div className="space-y-4">
               <p className="text-sm leading-6 text-[#2b2530]">
-                Fill in whatever you know right now. Leave unknown fields blank — BriefReady will automatically mark them <strong>“To be confirmed”</strong> and create questions for them.
+                Fill in whatever you know right now. Leave unknown fields blank — RVM Solutions will automatically mark them <strong>“To be confirmed”</strong> and create questions for them.
               </p>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

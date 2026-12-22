@@ -71,7 +71,7 @@ export function exportBriefToPdf(analysis: BriefAnalysis): string {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(...palette.slate500);
-    doc.text('BriefReady', marginX, 28);
+    doc.text('RVM Solutions', marginX, 28);
     doc.setFont('helvetica', 'normal');
     const titleShort = safeText(analysis.overview.projectTitle).slice(0, 60);
     doc.text(titleShort, pageWidth - marginX, 28, { align: 'right' });
@@ -130,7 +130,7 @@ export function exportBriefToPdf(analysis: BriefAnalysis): string {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
   doc.setTextColor(243, 207, 90);
-  doc.text('BriefReady', marginX, 32);
+  doc.text('RVM Solutions', marginX, 32);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
@@ -534,7 +534,7 @@ export function exportBriefToPdf(analysis: BriefAnalysis): string {
     doc.setFontSize(8);
     doc.setTextColor(...palette.slate500);
     doc.text(
-      'Generated locally by BriefReady  |  Draft brief for human review  |  No client text stored permanently',
+      'Generated locally by RVM Solutions  |  Draft brief for human review  |  No client text stored permanently',
       marginX,
       pageHeight - 22,
     );
